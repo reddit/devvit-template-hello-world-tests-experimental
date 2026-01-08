@@ -9,9 +9,13 @@ import {
   context,
   getServerPort,
   reddit,
-  redis,
 } from "@devvit/web/server";
 import { createPost } from "./core/post";
+import {
+  incrementGet,
+  incrementIncrement,
+  incrementDecrement,
+} from "./core/increment";
 
 const app = express();
 
@@ -41,14 +45,14 @@ router.get<
 
   try {
     const [count, username] = await Promise.all([
-      redis.get("count"),
+      incrementGet(),
       reddit.getCurrentUsername(),
     ]);
 
     res.json({
       type: "init",
       postId: postId,
-      count: count ? parseInt(count) : 0,
+      count,
       username: username ?? "anonymous",
     });
   } catch (error) {
@@ -76,7 +80,7 @@ router.post<
   }
 
   res.json({
-    count: await redis.incrBy("count", 1),
+    count: await incrementIncrement(),
     postId,
     type: "increment",
   });
@@ -97,7 +101,7 @@ router.post<
   }
 
   res.json({
-    count: await redis.incrBy("count", -1),
+    count: await incrementDecrement(),
     postId,
     type: "decrement",
   });

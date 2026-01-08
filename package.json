@@ -14,19 +14,23 @@
     "dev:devvit": "dotenv -e .env -- devvit playtest",
     "dev:server": "cd src/server && vite build --watch",
     "login": "devvit login",
+    "test": "cd src/server && vitest run",
     "launch": "npm run build && npm run deploy && devvit publish",
     "type-check": "tsc --build"
   },
   "dependencies": {
-    "@devvit/web": "0.12.3",
-    "devvit": "0.12.3",
+    "@devvit/web": "0.12.7",
+    "devvit": "0.12.7",
     "express": "5.1.0"
   },
   "devDependencies": {
+    "@vitest/coverage-v8": "4.0.16",
+    "@devvit/test": "0.12.7",
     "@types/express": "5.0.1",
     "concurrently": "9.1.2",
     "dotenv-cli": "8.0.0",
     "typescript": "5.8.2",
-    "vite": "6.2.4"
+    "vite": "7.3.1",
+    "vitest": "4.0.16"
   }
 }

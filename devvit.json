@@ -1,6 +1,6 @@
 {
   "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
-  "name": "<% name %>",
+  "name": "erfewrr2211",
   "post": {
     "dir": "dist/client",
     "entrypoints": {
@@ -33,5 +33,8 @@
   },
   "triggers": {
     "onAppInstall": "/internal/on-app-install"
+  },
+  "dev": {
+    "subreddit": "erfewrr2211_dev"
   }
 }
